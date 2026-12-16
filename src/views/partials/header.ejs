@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyclo'Fix</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="/"><strong>Cyclo'Fix</strong></a>
+            <!-- utilisateur connecté -->
+            <% if (user) { %>
+                <a href="/account">Mon compte</a>
+                <form action="/logout" method="POST" style="display:inline;">
+                    <button type="submit">Se déconnecter</button>
+                </form>
+     
+            <% } else { %>
+                <a href="/login">Se connecter</a>
+                <a href="/signup">Créer un compte</a>
+            <% } %>
+        </nav>
+    </header>
+    <main>
+        <% if (infoMessage) { %>
+            <p role="status"><strong><%= infoMessage %></strong></p>
+        <% } %>
