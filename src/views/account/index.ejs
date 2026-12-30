@@ -1,0 +1,18 @@
+<%- include('../partials/header') %>
+
+<h1>Mon compte</h1>
+
+<% if (passwordChanged) { %>
+  <p role="status"><strong>Votre mot de passe a été modifié avec succès.</strong></p>
+<% } %>
+
+<ul>
+  <li><strong>Prénom :</strong> <%= account.first_name %></li>
+  <li><strong>Nom :</strong> <%= account.last_name %></li>
+  <li><strong>Email :</strong> <%= account.email %></li>
+  <li><strong>Membre depuis le :</strong> <%= new Date(account.created_at).toLocaleDateString('fr-FR') %></li>
+</ul>
+
+<p><a href="/account/password">Changer mon mot de passe</a></p>
+
+<%- include('../partials/footer') %>

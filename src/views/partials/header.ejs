@@ -14,6 +14,7 @@
             <% if (user) { %>
                 <a href="/account">Mon compte</a>
                 <form action="/logout" method="POST" style="display:inline;">
+                    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
                     <button type="submit">Se déconnecter</button>
                 </form>
      

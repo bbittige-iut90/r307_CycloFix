@@ -8,6 +8,7 @@ const env = require('./config/env');
 const pool = require('./db/db');
 const routes = require('./routes/index');
 const { routeInconnue, gestionErreur } = require('./middlewares/error');
+const { csrfProtection } = require('./middlewares/csrf.middleware');
 
 const app = express();
 
@@ -54,6 +55,8 @@ app.use((req, res, next) => {
   res.locals.infoMessage = INFO_MESSAGES[req.query.msg] || null;
   next();
 });
+
+app.use(csrfProtection);
 
 app.use('/', routes);
 
