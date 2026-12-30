@@ -1,0 +1,57 @@
+paths:
+  /signup:
+    get:
+      tags: [Connexion]
+      summary: Formulaire d'inscription
+      responses:
+        '200': { $ref: '#/components/responses/Page' }
+        '302': { description: "Déjà connecté, redirection vers /account." }
+    post:
+      tags: [Connexion]
+      summary: Créer un compte et se connecter
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              required: [firstName, lastName, email, password, passwordConfirm]
+              properties:
+                firstName: { type: string }
+                lastName: { type: string }
+                email: { type: string, format: email }
+                password: { type: string, format: password, minLength: 10, maxLength: 128 }
+                passwordConfirm: { type: string, format: password }
+      responses:
+        '302': { description: "Compte créé, redirection vers /account." }
+        '400': { $ref: '#/components/responses/FormulaireRefuse' }
+        '409': { description: "Un compte existe déjà avec cet email." }
+  /login:
+    get:
+      tags: [Connexion]
+      summary: Formulaire de connexion
+      responses:
+        '200': { $ref: '#/components/responses/Page' }
+        '302': { description: "Déjà connecté, redirection vers /account." }
+    post:
+      tags: [Connexion]
+      summary: Se connecter
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email: { type: string, format: email }
+                password: { type: string, format: password }
+      responses:
+        '302': { description: "Connecté, redirection vers la page demandée ou /account." }
+        '401': { description: "Email ou mot de passe incorrect." }
+  /logout:
+    post:
+      tags: [Connexion]
+      summary: Se déconnecter
+      responses:
+        '302': { description: "Session détruite, redirection vers /login." }

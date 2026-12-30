@@ -1,0 +1,7 @@
+paths:
+  /:
+    get:
+      tags: [Accueil]
+      summary: Page d'accueil
+      responses:
+        '200': { $ref: '#/components/responses/Page' }
