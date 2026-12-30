@@ -1,0 +1,56 @@
+openapi: 3.1.0
+info:
+  title: Cyclo'Fix · Espace client
+  version: 1.0.0
+  description: |
+    Comptes clients de Cyclo'Fix.
+
+    **Karim** : cliquez sur « Authorize », collez la clé du comptoir, puis utilisez
+    `POST /api/staff/reset-code` avec « Try it out ».
+servers:
+  - url: /
+tags:
+  - name: Accueil
+  - name: Connexion
+  - name: Compte
+  - name: Mot de passe oublié
+  - name: Comptoir
+components:
+  securitySchemes:
+    cleComptoir:
+      type: apiKey
+      in: header
+      name: X-API-Key
+      description: Clé du comptoir (COUNTER_API_KEY dans la configuration du serveur).
+    session:
+      type: apiKey
+      in: cookie
+      name: connect.sid
+      description: Cookie de session posé à la connexion.
+  schemas:
+    Erreur:
+      type: object
+      required: [erreur]
+      properties:
+        erreur:
+          type: object
+          required: [code, message]
+          properties:
+            code: { type: string }
+            message: { type: string }
+  responses:
+    Page:
+      description: La page HTML.
+      content:
+        text/html:
+          schema: { type: string }
+    FormulaireRefuse:
+      description: La page est réaffichée avec les erreurs.
+      content:
+        text/html:
+          schema: { type: string }
+    TropDeTentatives:
+      description: Trop de tentatives (10 en 15 minutes).
+      content:
+        text/html:
+          schema: { type: string }

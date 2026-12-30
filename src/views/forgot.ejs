@@ -1,0 +1,15 @@
+<%- include('../partials/header') %>
+<h1>Mot de passe oublié</h1>
+<p>Indiquez votre email pour demander un code, puis appelez l'atelier.</p>
+<% if (error) { %>
+    <p role="alert"><%= error %></p>
+<% } %>
+<form action="/forgot-password" method="POST">
+    <p>
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" autocomplete="email" required>
+    </p>
+    <button type="submit">Demander un code</button>
+</form>
+<p><a href="/reset-password">J'ai déjà un code</a></p>
+<%- include('../partials/footer') %>

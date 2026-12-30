@@ -1,0 +1,30 @@
+<%- include('../partials/header') %>
+<h1>Nouveau mot de passe</h1>
+<% if (errors.global) { %>
+    <p role="alert"><%= errors.global %></p>
+<% } %>
+<form action="/reset-password" method="POST">
+    <p>
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" value="<%= values.email %>" autocomplete="email" required>
+        <% if (errors.email) { %><span role="alert"><%= errors.email %></span><% } %>
+    </p>
+    <p>
+        <label for="code">Code à 6 chiffres</label>
+        <input type="text" id="code" name="code" value="<%= values.code %>" inputmode="numeric" autocomplete="one-time-code" required>
+        <% if (errors.code) { %><span role="alert"><%= errors.code %></span><% } %>
+    </p>
+    <p>
+        <label for="newPassword">Nouveau mot de passe (10 caractères minimum, dont un chiffre)</label>
+        <input type="password" id="newPassword" name="newPassword" autocomplete="new-password" required>
+        <% if (errors.newPassword) { %><span role="alert"><%= errors.newPassword %></span><% } %>
+    </p>
+    <p>
+        <label for="newPasswordConfirm">Confirmez le nouveau mot de passe</label>
+        <input type="password" id="newPasswordConfirm" name="newPasswordConfirm" autocomplete="new-password" required>
+        <% if (errors.newPasswordConfirm) { %><span role="alert"><%= errors.newPasswordConfirm %></span><% } %>
+    </p>
+    <button type="submit">Changer le mot de passe</button>
+</form>
+<p><a href="/forgot-password">Demander un nouveau code</a></p>
+<%- include('../partials/footer') %>

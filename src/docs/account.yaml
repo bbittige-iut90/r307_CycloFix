@@ -1,0 +1,35 @@
+paths:
+  /account:
+    get:
+      tags: [Compte]
+      summary: Espace client
+      security: [{ session: [] }]
+      responses:
+        '200': { $ref: '#/components/responses/Page' }
+        '302': { description: "Non connecté, redirection vers /login." }
+  /account/password:
+    get:
+      tags: [Compte]
+      summary: Formulaire de changement de mot de passe
+      security: [{ session: [] }]
+      responses:
+        '200': { $ref: '#/components/responses/Page' }
+        '302': { description: "Non connecté, redirection vers /login." }
+    post:
+      tags: [Compte]
+      summary: Changer son mot de passe
+      security: [{ session: [] }]
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              required: [currentPassword, newPassword, newPasswordConfirm]
+              properties:
+                currentPassword: { type: string, format: password }
+                newPassword: { type: string, format: password, minLength: 10, maxLength: 128 }
+                newPasswordConfirm: { type: string, format: password }
+      responses:
+        '302': { description: "Mot de passe changé (ou non connecté, redirection vers /login)." }
+        '400': { $ref: '#/components/responses/FormulaireRefuse' }

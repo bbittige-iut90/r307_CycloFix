@@ -7,6 +7,9 @@ const pgSession = require('connect-pg-simple')(session);
 const env = require('./config/env');
 const pool = require('./db/db');
 const routes = require('./routes/index');
+const passwordResetRoutes = require('./routes/password-reset.routes');
+const staffRoutes = require('./routes/staff.routes');
+const apiDocs = require('./docs/swagger');
 const { routeInconnue, gestionErreur } = require('./middlewares/error');
 
 const app = express();
@@ -55,7 +58,10 @@ app.use((req, res, next) => {
   next();
 });
 
+app.use('/api-docs', apiDocs);
 app.use('/', routes);
+app.use('/', passwordResetRoutes);
+app.use('/', staffRoutes);
 
 app.use(routeInconnue);
 app.use(gestionErreur);
