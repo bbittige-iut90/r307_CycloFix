@@ -25,11 +25,13 @@ paths:
           application/x-www-form-urlencoded:
             schema:
               type: object
-              required: [currentPassword, newPassword, newPasswordConfirm]
+              required: [_csrf, currentPassword, newPassword, newPasswordConfirm]
               properties:
+                _csrf: { type: string, description: "Jeton CSRF issu du formulaire GET /account/password." }
                 currentPassword: { type: string, format: password }
-                newPassword: { type: string, format: password, minLength: 10, maxLength: 128 }
+                newPassword: { type: string, format: password, minLength: 10, maxLength: 72, description: "Au moins 10 caractères dont 1 chiffre ; maximum 72 octets UTF-8." }
                 newPasswordConfirm: { type: string, format: password }
       responses:
         '302': { description: "Mot de passe changé (ou non connecté, redirection vers /login)." }
-        '400': { $ref: '#/components/responses/FormulaireRefuse' }
+        '403': { $ref: '#/components/responses/CsrfInvalide' }
+        '422': { $ref: '#/components/responses/FormulaireRefuse' }

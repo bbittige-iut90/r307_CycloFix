@@ -7,6 +7,9 @@ info:
 
     **Karim** : cliquez sur « Authorize », collez la clé du comptoir, puis utilisez
     `POST /api/staff/reset-code` avec « Try it out ».
+
+    **Formulaires HTML** : toutes les requêtes `POST` hors `/api/*` exigent un jeton `_csrf`
+    (récupéré dans le champ caché de la page HTML correspondante et lié au cookie de session `connect.sid`).
 servers:
   - url: /
 tags:
@@ -45,12 +48,22 @@ components:
         text/html:
           schema: { type: string }
     FormulaireRefuse:
-      description: La page est réaffichée avec les erreurs.
+      description: La page est réaffichée avec les erreurs de validation.
+      content:
+        text/html:
+          schema: { type: string }
+    CsrfInvalide:
+      description: Jeton CSRF manquant ou invalide (page d'erreur HTML).
       content:
         text/html:
           schema: { type: string }
     TropDeTentatives:
       description: Trop de tentatives (10 en 15 minutes).
+      content:
+        text/html:
+          schema: { type: string }
+    TropDeTentativesInscription:
+      description: Trop de tentatives d'inscription (10 en 1 heure).
       content:
         text/html:
           schema: { type: string }

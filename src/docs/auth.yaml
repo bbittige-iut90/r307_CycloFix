@@ -15,17 +15,19 @@ paths:
           application/x-www-form-urlencoded:
             schema:
               type: object
-              required: [firstName, lastName, email, password, passwordConfirm]
+              required: [_csrf, firstName, lastName, email, password, passwordConfirm]
               properties:
-                firstName: { type: string }
-                lastName: { type: string }
-                email: { type: string, format: email }
-                password: { type: string, format: password, minLength: 10, maxLength: 128 }
+                _csrf: { type: string, description: "Jeton CSRF issu du formulaire GET /signup." }
+                firstName: { type: string, maxLength: 100 }
+                lastName: { type: string, maxLength: 100 }
+                email: { type: string, format: email, maxLength: 254 }
+                password: { type: string, format: password, minLength: 10, maxLength: 72, description: "Au moins 10 caractères dont 1 chiffre ; maximum 72 octets UTF-8." }
                 passwordConfirm: { type: string, format: password }
       responses:
         '302': { description: "Compte créé, redirection vers /account." }
-        '400': { $ref: '#/components/responses/FormulaireRefuse' }
-        '409': { description: "Un compte existe déjà avec cet email." }
+        '403': { $ref: '#/components/responses/CsrfInvalide' }
+        '422': { description: "Champs invalides ou email déjà utilisé (page réaffichée avec les erreurs).", content: { text/html: { schema: { type: string } } } }
+        '429': { $ref: '#/components/responses/TropDeTentativesInscription' }
   /login:
     get:
       tags: [Connexion]
@@ -42,16 +44,30 @@ paths:
           application/x-www-form-urlencoded:
             schema:
               type: object
-              required: [email, password]
+              required: [_csrf, email, password]
               properties:
+                _csrf: { type: string, description: "Jeton CSRF issu du formulaire GET /login." }
                 email: { type: string, format: email }
                 password: { type: string, format: password }
       responses:
         '302': { description: "Connecté, redirection vers la page demandée ou /account." }
         '401': { description: "Email ou mot de passe incorrect." }
+        '403': { $ref: '#/components/responses/CsrfInvalide' }
+        '429': { $ref: '#/components/responses/TropDeTentatives' }
   /logout:
     post:
       tags: [Connexion]
       summary: Se déconnecter
+      security: [{ session: [] }]
+      requestBody:
+        required: true
+        content:
+          application/x-www-form-urlencoded:
+            schema:
+              type: object
+              required: [_csrf]
+              properties:
+                _csrf: { type: string, description: "Jeton CSRF issu de la barre de navigation." }
       responses:
         '302': { description: "Session détruite, redirection vers /login." }
+        '403': { $ref: '#/components/responses/CsrfInvalide' }

@@ -1,12 +1,12 @@
 # CycloFix
 
 ## Prérequis
-- **Node.js** version 18+ et **npm**
-- **PostgreSQL**
+- **Node.js** (version 18+) et **npm**
+- **PostgreSQL** (installé et démarré)
   
 ## Lancement
 1.  `npm install` pour installer les dépendances
-3.  créer la table "cyclofix" avec Postgre (depuis le terminal ou l'application pgadmin)
+3.  créer la base de données "cyclofix" avec Postgre (depuis le terminal ou l'application pgadmin)
     - `createdb cyclofix` depuis le terminal
     - `Servers -> postgre -> databases => clique droit -> create -> database` depuis pgadmin
 4. copier le fichier .env.exemple, renommez le .env et renseignez les valeurs locales
@@ -41,6 +41,30 @@
 4. le staff lit le code à 6 chiffres au client
 4. Le client se rend sur **/reset-password**, saisit son email, le code à 6 chiffres et son nouveau mot de passe (deux fois)
 6. Une fois validé, le code est invalidé, toutes les sessions actives sont fermées et le client doit se reconnecter manuellement avec son nouveau mot de passe
+
+## Organisation du code
+```text
+cyclofix/
+├── db/schema.sql             
+├── public/css/style.css      
+├── scripts/
+│   ├── init-db.js            # npm run dbinit
+│   └── seed.js               # npm run seed
+└── src/
+    ├── app.js                
+    ├── config/env.js         
+    ├── controllers/          
+    ├── db/db.js              
+    ├── docs/                 
+    ├── middlewares/          
+    ├── routes/               
+    ├── services/             
+    └── views/               
+```
+Pour ajouter une nouvelle fonctionnalité : 
+- ajouter la table dans `db/schema.sql`
+- créer les fichiers correspondants dans `src/controllers/`, `src/routes/` et `src/views/`, protéger les routes privées avec `requireAuth` (et `noStore`)
+- mettre un champ `_csrf` dans chaque formulaire `POST`, puis brancher le routeur dans `src/app.js` après `csrfProtection`.
 
 ## Choix
 ### Mots de passe

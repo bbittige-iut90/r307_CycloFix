@@ -43,8 +43,8 @@ function validateRegistration(req, res, next) {
 
   if (!values.lastName) {
     errors.lastName = 'Le nom est obligatoire.';
-  } else if (values.firstName.length > 100) {
-    errors.firstName = 'Le nom ne doit pas dépasser 100 caractères.';
+  } else if (values.lastName.length > 100) {
+    errors.lastName = 'Le nom ne doit pas dépasser 100 caractères.';
   }
 
   // verif email
