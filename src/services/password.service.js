@@ -9,8 +9,8 @@ function validatePassword(password) {
   if (typeof password !== 'string' || password.length < 10) {
     return 'Le mot de passe doit contenir au moins 10 caractères.';
   }
-  if (password.length > 128) {
-    return 'Le mot de passe ne doit pas dépasser 128 caractères.';
+  if (Buffer.byteLength(password, 'utf8') > 72) {
+    return 'Le mot de passe est trop long (72 caractères maximum, les accents comptent double).';
   }
   if (!/\d/.test(password)) {
     return 'Le mot de passe doit contenir au moins un chiffre.';

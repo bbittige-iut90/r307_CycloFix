@@ -1,7 +1,6 @@
 const { validatePassword } = require('../services/password.service');
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const NAME_REGEX = /^[a-zA-ZÀ-ÿ\s'-]+$/;
 
 function requireAuth(req, res, next) {
   if (!req.session || !req.session.userId) {
@@ -38,14 +37,14 @@ function validateRegistration(req, res, next) {
   // vérif nom / prenom
   if (!values.firstName) {
     errors.firstName = 'Le prénom est obligatoire.';
-  } else if (!NAME_REGEX.test(values.firstName) || values.firstName.length > 100) {
-    errors.firstName = 'Le prénom contient des caractères non autorisés ou est trop long.';
+  } else if (values.firstName.length > 100) {
+    errors.firstName = 'Le prénom ne doit pas dépasser 100 caractères.';
   }
 
   if (!values.lastName) {
     errors.lastName = 'Le nom est obligatoire.';
-  } else if (!NAME_REGEX.test(values.lastName) || values.lastName.length > 100) {
-    errors.lastName = 'Le nom contient des caractères non autorisés ou est trop long.';
+  } else if (values.firstName.length > 100) {
+    errors.firstName = 'Le nom ne doit pas dépasser 100 caractères.';
   }
 
   // verif email
