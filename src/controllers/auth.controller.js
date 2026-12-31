@@ -32,6 +32,7 @@ async function creerUtilisateur(req, res, next) {
       lastName: user.last_name,
       email: user.email,
     };
+    req.session.loginAt = Date.now();
 
     return res.redirect('/account');
   } catch (error) {
@@ -89,6 +90,7 @@ async function creerSession(req, res, next) {
       lastName: user.last_name,
       email: user.email,
     };
+    req.session.loginAt = Date.now();
 
     return res.redirect(returnTo);
   } catch (error) {
