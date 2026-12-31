@@ -1,4 +1,5 @@
 const crypto = require('crypto');
+const { afficherErreur } = require('./error');
 const SAFE_METHODS = new Set(['GET', 'HEAD', 'OPTIONS']);
 
 function csrfProtection(req, res, next) {
@@ -15,7 +16,7 @@ function csrfProtection(req, res, next) {
   const providedBuf = Buffer.from(providedToken, 'utf8');
 
   if ( !providedToken || expectedBuf.length !== providedBuf.length || !crypto.timingSafeEqual(expectedBuf, providedBuf) ) {
-    return res.status(403).send('Requête invalide ou expirée (jeton CSRF). Rechargez la page et réessayez.'); 
+    return afficherErreur(res, 403, 'Requête invalide ou expirée. Rechargez la page et réessayez.');
   }
   next();
 }

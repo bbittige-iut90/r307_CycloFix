@@ -11,13 +11,12 @@
         <nav>
             <a href="/"><strong>Cyclo'Fix</strong></a>
             <!-- utilisateur connecté -->
-            <% if (user) { %>
+            <% if (typeof user !== 'undefined' && user) { %>
                 <a href="/account">Mon compte</a>
                 <form action="/logout" method="POST" style="display:inline;">
-                    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                    <input type="hidden" name="_csrf" value="<%= typeof csrfToken !== 'undefined' ? csrfToken : '' %>">
                     <button type="submit">Se déconnecter</button>
                 </form>
-     
             <% } else { %>
                 <a href="/login">Se connecter</a>
                 <a href="/signup">Créer un compte</a>
@@ -25,6 +24,6 @@
         </nav>
     </header>
     <main>
-        <% if (infoMessage) { %>
+        <% if (typeof infoMessage !== 'undefined' && infoMessage) { %>
             <p role="status"><strong><%= infoMessage %></strong></p>
         <% } %>

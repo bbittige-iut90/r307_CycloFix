@@ -1,6 +1,7 @@
 const express = require('express');
 const { rateLimit } = require('express-rate-limit');
 const controller = require('../controllers/password-reset.controller');
+const { afficherErreur } = require('../middlewares/error');
 
 const router = express.Router();
 
@@ -8,7 +9,7 @@ function createLimiter() {
   return rateLimit({
     windowMs: 15 * 60 * 1000,
     limit: 10,
-    message: 'Trop de tentatives. Réessayez dans quelques minutes.',
+    handler: (req, res) => afficherErreur(res, 429, 'Trop de tentatives. Réessayez dans quelques minutes.'),
   });
 }
 
