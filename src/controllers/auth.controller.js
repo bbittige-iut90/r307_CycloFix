@@ -25,6 +25,7 @@ async function creerUtilisateur(req, res, next) {
 
     await regenerateSession(req);
     req.session.userId = user.id;
+    req.session.loginAt = Date.now();
     req.session.user = {
       id: user.id,
       firstName: user.first_name,
@@ -161,6 +162,7 @@ async function changerMotDePasse(req, res, next) {
 
     const newHash = await hashPassword(newPassword);
     await pool.query('UPDATE users SET password_hash = $1 WHERE id = $2', [newHash, user.id]);
+    const { loginAt } = req.session;
 
     await regenerateSession(req);
     req.session.userId = user.id;
@@ -170,6 +172,7 @@ async function changerMotDePasse(req, res, next) {
       lastName: user.last_name,
       email: user.email,
     };
+    req.session.loginAt = loginAt;
 
     await pool.query(
       "DELETE FROM session WHERE sess::jsonb->>'userId' = $1 AND sid <> $2",

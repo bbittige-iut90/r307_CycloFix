@@ -5,7 +5,6 @@ const NAME_REGEX = /^[a-zA-ZÀ-ÿ\s'-]+$/;
 
 function requireAuth(req, res, next) {
   if (!req.session || !req.session.userId) {
-    // Mémorise la page voulue avant redirection vers /login (Q8)
     if (req.method === 'GET' && req.originalUrl.startsWith('/') && !req.originalUrl.startsWith('//')) {
       req.session.returnTo = req.originalUrl;
     }

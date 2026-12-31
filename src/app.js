@@ -46,6 +46,14 @@ app.use(
   })
 );
 
+app.use((req, res, next) => {
+  const { userId, loginAt } = req.session;
+  if (userId && (!loginAt || Date.now() - loginAt > env.sessionMaxAgeMs)) {
+    return req.session.regenerate(next);
+  }
+  next();
+});
+
 const INFO_MESSAGES = {
   logged_out: 'Vous êtes déconnecté',
   password_reset: 'Mot de passe changé, connectez-vous.',
